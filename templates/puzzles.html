@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Puzzle Questions</h1>
+  <p>Current Score: <strong>{{ score }}</strong></p>
+  <a class="btn" href="{{ url_for('home') }}">Go Home</a>
+
+  <form
+    method="POST"
+    action="{{ url_for('reset_score') }}"
+    style="display: inline-block; margin-left: 8px;"
+  >
+    <input type="hidden" name="next_page" value="puzzles" />
+    <input type="hidden" name="difficulty" value="{{ selected_difficulty }}" />
+    <button type="submit">Reset Score</button>
+  </form>
+
+  <div class="filter-bar">
+    <strong>Difficulty:</strong>
+    {% for diff in difficulties %}
+      <a
+        class="page-link {{ 'active-page' if diff == selected_difficulty else '' }}"
+        href="{{ url_for('puzzle_list', difficulty=diff, page=1) }}"
+      >{{ diff }}</a>
+    {% endfor %}
+  </div>
+
+  {% if puzzles %}
+    {% for item in puzzles %}
+      <div class="puzzle-card">
+        <h3>#{{ item.id }} - {{ item.title }}</h3>
+        <p>Grade: <span class="badge">{{ item.difficulty }}</span></p>
+        {% if item.hint %}
+          <p><strong>Hint:</strong> {{ item.hint }}</p>
+        {% else %}
+          <p><em>There is no hint in this question</em></p>
+        {% endif %}
+        {% if item.difficulty == "Hard" %}
+          <p style="color: crimson;">
+            <strong>Notice:</strong> This question is difficult.
+          </p>
+        {% endif %}
+        <p>
+          <a href="{{ url_for('solve_puzzle', puzzle_id=item.id, difficulty=selected_difficulty) }}">
+            Solve This Puzzle &rarr;
+          </a>
+        </p>
+      </div>
+    {% endfor %}
+
+    <div class="pagination">
+      {% if page > 1 %}
+        <a
+          class="page-link"
+          href="{{ url_for('puzzle_list', difficulty=selected_difficulty, page=page - 1) }}"
+        >&laquo; Prev</a>
+      {% endif %}
+
+      {% for p in range(1, total_pages + 1) %}
+        <a
+          class="page-link {{ 'active-page' if p == page else '' }}"
+          href="{{ url_for('puzzle_list', difficulty=selected_difficulty, page=p) }}"
+        >{{ p }}</a>
+      {% endfor %}
+
+      {% if page < total_pages %}
+        <a
+          class="page-link"
+          href="{{ url_for('puzzle_list', difficulty=selected_difficulty, page=page + 1) }}"
+        >Next &raquo;</a>
+      {% endif %}
+    </div>
+  {% else %}
+    <p>Now. Do not have puzzle</p>
+  {% endif %}
+{% endblock %}

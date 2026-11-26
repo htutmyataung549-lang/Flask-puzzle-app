@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <p>
+    <a href="{{ url_for('puzzle_list', difficulty=selected_difficulty) }}"
+      >&larr; Back to Puzzle List</a
+    >
+    | Score: <strong>{{ score }}</strong>
+  </p>
+
+  <div class="card">
+    <h2>#{{ puzzle.id }} - {{ puzzle.title }}</h2>
+    <p><strong>Difficulty:</strong> {{ puzzle.difficulty }}</p>
+    <p>{{ puzzle.question }}</p>
+
+    {% if puzzle.hint %}
+      <p><strong>Hint:</strong> {{ puzzle.hint }}</p>
+    {% endif %}
+
+    <form method="POST">
+      <label for="answer">Your Answer:</label>
+      <input
+        type="text"
+        id="answer"
+        name="answer"
+        value="{{ submitted_answer }}"
+        placeholder="Type your answer here..."
+        required
+      />
+      <button type="submit">Check Answer</button>
+    </form>
+
+    {% if feedback %}
+      <div class="{{ 'correct' if is_correct else 'wrong' }}">
+        <div><strong>{{ feedback }}</strong></div>
+        {% if show_answer %}
+          <div style="margin-top: 6px">
+            Answer: <strong>{{ puzzle.answer }}</strong>
+          </div>
+        {% endif %}
+      </div>
+
+      <div style="margin-top: 14px">
+        {% if next_puzzle_id %}
+          <a
+            class="btn"
+            href="{{ url_for('solve_puzzle', puzzle_id=next_puzzle_id, difficulty=selected_difficulty) }}"
+            >Next Puzzle &rarr;</a
+          >
+        {% else %}
+          <a
+            class="btn"
+            href="{{ url_for('puzzle_list', difficulty=selected_difficulty) }}"
+            >Finish &amp; Back to List</a
+          >
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

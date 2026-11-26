@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Puzzle Not Found{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>404 - Puzzle Not Found</h1>
+    <p>
+      The puzzle ID you requested (<strong>#{{ requested_id }}</strong>) does not exist.
+    </p>
+    <a class="btn" href="{{ url_for('puzzle_list') }}">Back to Puzzle List</a>
+    <a
+      class="btn"
+      href="{{ url_for('home') }}"
+      style="margin-left: 8px;"
+    >Go Home</a>
+  </div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="card">
+    <h1>{{ heading }}</h1>
+    <p>Welcome back, <strong>{{ player_name }}</strong>! Ready to test your wits?</p>
+    <p>Category: <strong>{{ topic }}</strong></p>
+    <p>
+      Score: <strong>{{ score }}</strong>
+      ({{ solved_count }} / {{ total_puzzles }} puzzles solved)
+    </p>
+    <a class="btn" href="{{ url_for('puzzle_list') }}">Start Puzzles</a>
+
+    <form
+      method="POST"
+      action="{{ url_for('reset_score') }}"
+      style="display: inline-block; margin-left: 8px;"
+    >
+      <input type="hidden" name="next_page" value="home" />
+      <button type="submit">Reset Score</button>
+    </form>
+
+    <form
+      method="POST"
+      action="{{ url_for('logout') }}"
+      style="display: inline-block; margin-left: 8px;"
+    >
+      <button type="submit">Change Name</button>
+    </form>
+  </div>
+{% endblock %}

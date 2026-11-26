@@ -1,0 +1,89 @@
+body {
+  font-family: sans-serif;
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 0 16px;
+  line-height: 1.5;
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+.card,
+.puzzle-card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+}
+
+.puzzle-card h3,
+.puzzle-card p {
+  margin: 6px 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  background: #eef;
+}
+
+.btn,
+.page-link {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid #888;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #000;
+}
+
+.btn {
+  margin-top: 10px;
+  margin-bottom: 14px;
+}
+
+.pagination {
+  margin-top: 18px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.active-page {
+  background: #eef;
+  font-weight: bold;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  box-sizing: border-box;
+}
+
+button {
+  padding: 9px 16px;
+  border: 1px solid #666;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.correct {
+  color: #166534;
+  background: #dcfce7;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 14px;
+}
+
+.wrong {
+  color: #991b1b;
+  background: #fee2e2;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 14px;
+}
