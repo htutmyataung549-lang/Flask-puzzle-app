@@ -1,3 +1,7 @@
+<<<<<<< HEAD
 gradio
 torch
 transformers
+=======
+flask
+>>>>>>> 6a75e48 (Add requirements.txt for Vercel)
